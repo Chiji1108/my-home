@@ -89,13 +89,11 @@ export function footprint(item: Furniture): Box {
 export function obstacles(open: FittingsOpen): Box[] {
   return [
     ...walls.flatMap((wall) => wallBoxes(wall, open)),
-    ...solids.map(
-      ({ rect }): Box => ({
-        centre: [(rect.x0 + rect.x1) / 2, (rect.y0 + rect.y1) / 2],
-        axis: [1, 0],
-        half: [(rect.x1 - rect.x0) / 2, (rect.y1 - rect.y0) / 2],
-      }),
-    ),
+    ...solids.map(({ rect }): Box => ({
+      centre: [(rect.x0 + rect.x1) / 2, (rect.y0 + rect.y1) / 2],
+      axis: [1, 0],
+      half: [(rect.x1 - rect.x0) / 2, (rect.y1 - rect.y0) / 2],
+    })),
     ...furniture.filter((item) => !passable.has(item.kind)).map(footprint),
   ]
 }

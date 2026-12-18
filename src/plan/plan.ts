@@ -251,7 +251,12 @@ export const walls: Wall[] = [
   ),
   wall([6, 0], [6, 6.0], [], OUTER),
   wall([6, 6.0], [6, 10.95], [], OUTER, 'concrete'),
-  wall([0, 10.95], [6, 10.95], [balconyWindow('workroomWindow', 0.4, 2.0, 'start', false), balconyWindow('ldWindow', 3.0, 2.6, 'start', true)], OUTER),
+  wall(
+    [0, 10.95],
+    [6, 10.95],
+    [balconyWindow('workroomWindow', 0.4, 2.0, 'start', false), balconyWindow('ldWindow', 3.0, 2.6, 'start', true)],
+    OUTER,
+  ),
   wall([0, 0], [0, 10.95], [], OUTER),
 
   // The x = 2.67 spine: bedroom, toilet, washroom, then the sliding wall

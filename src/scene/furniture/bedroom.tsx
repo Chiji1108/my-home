@@ -11,11 +11,27 @@ export function Bed({ size: [w, d, h] }: PieceProps) {
       <Block size={[w + 0.06, h, 0.04]} position={[0, h / 2, head + 0.02]} material={materials.oak} />
       <Block size={[w + 0.06, 0.2, mattress]} position={[0, 0.16, 0.02]} material={materials.oak} />
       <Soft size={[w, 0.22, mattress - 0.04]} position={[0, 0.37, 0.02]} material={materials.cotton} radius={0.06} />
-      <Soft size={[w + 0.03, 0.1, mattress * 0.66]} position={[0, 0.5, d * 0.16]} material={materials.linen} radius={0.045} />
+      <Soft
+        size={[w + 0.03, 0.1, mattress * 0.66]}
+        position={[0, 0.5, d * 0.16]}
+        material={materials.linen}
+        radius={0.045}
+      />
       {[-0.4, 0.4].map((x) => (
-        <Soft key={x} size={[0.66, 0.13, 0.42]} position={[x, 0.54, head + 0.32]} material={materials.cotton} radius={0.06} />
+        <Soft
+          key={x}
+          size={[0.66, 0.13, 0.42]}
+          position={[x, 0.54, head + 0.32]}
+          material={materials.cotton}
+          radius={0.06}
+        />
       ))}
-      <Soft size={[w + 0.05, 0.03, 0.55]} position={[0, 0.565, d / 2 - 0.42]} material={materials.olive} radius={0.012} />
+      <Soft
+        size={[w + 0.05, 0.03, 0.55]}
+        position={[0, 0.565, d / 2 - 0.42]}
+        material={materials.olive}
+        radius={0.012}
+      />
     </group>
   )
 }
@@ -54,7 +70,13 @@ export function ClothesRack({ size: [w, d, h] }: PieceProps) {
   return (
     <group>
       <Block size={[w, 0.025, d]} position={[0, h, 0]} material={materials.oak} />
-      <Cyl radius={0.012} height={w} position={[0, h - 0.12, 0]} rotation={[0, 0, Math.PI / 2]} material={materials.steel} />
+      <Cyl
+        radius={0.012}
+        height={w}
+        position={[0, h - 0.12, 0]}
+        rotation={[0, 0, Math.PI / 2]}
+        material={materials.steel}
+      />
       {Array.from({ length: count }, (_, i) => {
         const drop = 0.75 + ((i * 7) % 4) * 0.12
         return (

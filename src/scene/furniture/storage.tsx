@@ -19,11 +19,20 @@ function Shelving({
   return (
     <group>
       {[-1, 1].map((side) => (
-        <Block key={side} size={[BOARD, h, d]} position={[side * (w / 2 - BOARD / 2), h / 2, 0]} material={materials.oak} />
+        <Block
+          key={side}
+          size={[BOARD, h, d]}
+          position={[side * (w / 2 - BOARD / 2), h / 2, 0]}
+          material={materials.oak}
+        />
       ))}
       {Array.from({ length: levels + 1 }, (_, level) => (
         <group key={level}>
-          <Block size={[w - BOARD * 2, BOARD, d]} position={[0, level * pitch + BOARD / 2, 0]} material={materials.oak} />
+          <Block
+            size={[w - BOARD * 2, BOARD, d]}
+            position={[0, level * pitch + BOARD / 2, 0]}
+            material={materials.oak}
+          />
           {level < levels && fill(level, level * pitch + BOARD, pitch - BOARD)}
         </group>
       ))}
@@ -31,9 +40,28 @@ function Shelving({
   )
 }
 
-const spines = [materials.linen, materials.olive, materials.charcoal, materials.terracotta, materials.cotton, materials.walnut]
+const spines = [
+  materials.linen,
+  materials.olive,
+  materials.charcoal,
+  materials.terracotta,
+  materials.cotton,
+  materials.walnut,
+]
 
-function BookRow({ width, top, clear, depth, seed }: { width: number; top: number; clear: number; depth: number; seed: number }) {
+function BookRow({
+  width,
+  top,
+  clear,
+  depth,
+  seed,
+}: {
+  width: number
+  top: number
+  clear: number
+  depth: number
+  seed: number
+}) {
   const books: ReactNode[] = []
   let x = -width / 2
   for (let i = 0; x < width / 2 - 0.05; i++) {
@@ -66,7 +94,12 @@ export function DisplayShelf({ size }: PieceProps) {
       <Block size={[0.2, 0.035, 0.16]} position={[w / 5, 0.058, 0]} material={materials.olive} />
     </>,
     <>
-      <Block size={[0.3, 0.22, 0.02]} position={[-w / 6, 0.11, -d / 2 + 0.04]} rotation={[-0.12, 0, 0]} material={materials.walnut} />
+      <Block
+        size={[0.3, 0.22, 0.02]}
+        position={[-w / 6, 0.11, -d / 2 + 0.04]}
+        rotation={[-0.12, 0, 0]}
+        material={materials.walnut}
+      />
       <Cyl radius={0.05} height={0.12} position={[w / 4, 0.06, 0]} material={materials.porcelain} />
     </>,
     <>
@@ -77,11 +110,7 @@ export function DisplayShelf({ size }: PieceProps) {
     </>,
   ]
   return (
-    <Shelving
-      size={size}
-      levels={4}
-      fill={(level, top) => <group position={[0, top, 0]}>{displays[level]}</group>}
-    />
+    <Shelving size={size} levels={4} fill={(level, top) => <group position={[0, top, 0]}>{displays[level]}</group>} />
   )
 }
 
@@ -93,7 +122,11 @@ function Cabinet({ size: [w, d, h], doors }: PieceProps & { doors: Material }) {
       {[-1, 1].map((side) => (
         <group key={side}>
           <Block size={[w / 2, h - 0.012, 0.02]} position={[(side * w) / 4, h / 2, d / 2 - 0.01]} material={doors} />
-          <Block size={[0.012, Math.min(0.3, h * 0.3), 0.012]} position={[side * 0.04, Math.min(1.0, h * 0.72), d / 2 + 0.006]} material={materials.steel} />
+          <Block
+            size={[0.012, Math.min(0.3, h * 0.3), 0.012]}
+            position={[side * 0.04, Math.min(1.0, h * 0.72), d / 2 + 0.006]}
+            material={materials.steel}
+          />
         </group>
       ))}
     </group>
@@ -138,8 +171,16 @@ export function Closet({ id, size: [w, d, h] }: KnownPieceProps) {
       <group ref={doors}>
         {[-1, 1].map((side) => (
           <group key={side} position={[(side * w) / 2, 0, d / 2]}>
-            <Block size={[w / 2, h - 0.012, DOOR]} position={[(-side * w) / 4, h / 2, -DOOR / 2]} material={materials.panel} />
-            <Block size={[0.012, 0.3, 0.012]} position={[-side * (w / 2 - 0.04), 1.0, 0.006]} material={materials.steel} />
+            <Block
+              size={[w / 2, h - 0.012, DOOR]}
+              position={[(-side * w) / 4, h / 2, -DOOR / 2]}
+              material={materials.panel}
+            />
+            <Block
+              size={[0.012, 0.3, 0.012]}
+              position={[-side * (w / 2 - 0.04), 1.0, 0.006]}
+              material={materials.steel}
+            />
           </group>
         ))}
       </group>
@@ -154,7 +195,13 @@ export function Sideboard({ size }: PieceProps) {
     <group>
       <Cabinet size={size} doors={materials.walnut} />
       <Cyl radius={0.09} height={0.06} position={[-w / 4, h + 0.03, 0]} material={materials.porcelain} />
-      <Cyl radius={0.05} height={0.22} topRadius={0.03} position={[w / 4, h + 0.11, 0]} material={materials.terracotta} />
+      <Cyl
+        radius={0.05}
+        height={0.22}
+        topRadius={0.03}
+        position={[w / 4, h + 0.11, 0]}
+        material={materials.terracotta}
+      />
     </group>
   )
 }

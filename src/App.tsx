@@ -30,12 +30,7 @@ export function App() {
 
   return (
     <>
-      <Canvas
-        shadows="percentage"
-        dpr={[1, 2]}
-        gl={{ antialias: false }}
-        camera={{ fov: 60, near: 0.05, far: 120 }}
-      >
+      <Canvas shadows="percentage" dpr={[1, 2]} gl={{ antialias: false }} camera={{ fov: 60, near: 0.05, far: 120 }}>
         <SceneStateProvider value={scene}>
           <Shell />
           <FurnitureLayer />

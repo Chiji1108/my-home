@@ -33,7 +33,11 @@ function StudioDisplay({ position }: { position: readonly [number, number, numbe
       <Soft size={[0.18, 0.008, 0.16]} position={[0, 0.004, 0]} material={materials.aluminium} radius={0.003} />
       <Block size={[0.11, centre, 0.012]} position={[0, centre / 2, -0.05]} material={materials.aluminium} />
       <Soft size={[width, height, depth]} position={[0, centre, -0.03]} material={materials.aluminium} radius={0.006} />
-      <Block size={[width - 0.02, height - 0.02, 0.002]} position={[0, centre, -0.03 + depth / 2]} material={materials.screen} />
+      <Block
+        size={[width - 0.02, height - 0.02, 0.002]}
+        position={[0, centre, -0.03 + depth / 2]}
+        material={materials.screen}
+      />
     </group>
   )
 }
@@ -55,12 +59,32 @@ export function WorkDesk({ size }: PieceProps) {
       <DeskBase size={size} />
       <StudioDisplay position={[0, h, -d / 2 + 0.2]} />
       <DeskLamp position={[w / 2 - 0.16, h, -d / 2 + 0.16]} />
-      <Soft size={[0.127, 0.05, 0.127]} position={[w / 2 - 0.3, h - TOP - 0.03, -0.12]} material={materials.aluminium} radius={0.012} />
-      <Soft size={[0.28, 0.008, 0.115]} position={[-0.08, h + 0.004, 0.12]} material={materials.aluminium} radius={0.003} />
+      <Soft
+        size={[0.127, 0.05, 0.127]}
+        position={[w / 2 - 0.3, h - TOP - 0.03, -0.12]}
+        material={materials.aluminium}
+        radius={0.012}
+      />
+      <Soft
+        size={[0.28, 0.008, 0.115]}
+        position={[-0.08, h + 0.004, 0.12]}
+        material={materials.aluminium}
+        radius={0.003}
+      />
       <Block size={[0.265, 0.003, 0.1]} position={[-0.08, h + 0.009, 0.12]} material={materials.porcelain} />
-      <Soft size={[0.16, 0.006, 0.115]} position={[0.17, h + 0.003, 0.12]} material={materials.porcelain} radius={0.002} />
+      <Soft
+        size={[0.16, 0.006, 0.115]}
+        position={[0.17, h + 0.003, 0.12]}
+        material={materials.porcelain}
+        radius={0.002}
+      />
       <Cyl radius={0.04} height={0.09} position={[-w / 2 + 0.2, h + 0.045, 0.05]} material={materials.terracotta} />
-      <Block size={[0.22, 0.03, 0.3]} position={[-w / 2 + 0.25, h + 0.015, -0.2]} material={materials.olive} rotation={[0, 0.2, 0]} />
+      <Block
+        size={[0.22, 0.03, 0.3]}
+        position={[-w / 2 + 0.25, h + 0.015, -0.2]}
+        material={materials.olive}
+        rotation={[0, 0.2, 0]}
+      />
     </group>
   )
 }
@@ -72,7 +96,12 @@ export function HobbyDesk({ size }: PieceProps) {
     <group>
       <DeskBase size={size} />
       <StudioDisplay position={[0, h, -d / 2 + 0.2]} />
-      <Soft size={[0.04, 0.26, 0.1]} position={[-w / 2 + 0.16, h + 0.13, -d / 2 + 0.2]} material={materials.linen} radius={0.012} />
+      <Soft
+        size={[0.04, 0.26, 0.1]}
+        position={[-w / 2 + 0.16, h + 0.13, -d / 2 + 0.2]}
+        material={materials.linen}
+        radius={0.012}
+      />
       <DeskLamp position={[w / 2 - 0.16, h, -d / 2 + 0.16]} />
     </group>
   )

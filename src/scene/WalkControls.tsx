@@ -52,7 +52,13 @@ const angles = new Euler(0, 0, 0, 'YXZ')
  * within reach to open or shut is kept up to date, and `onToggle` is asked
  * to do it.
  */
-export function WalkControls({ standing, onToggle }: { standing: RefObject<Standing>; onToggle: (id: OperableId) => void }) {
+export function WalkControls({
+  standing,
+  onToggle,
+}: {
+  standing: RefObject<Standing>
+  onToggle: (id: OperableId) => void
+}) {
   const camera = useThree((state) => state.camera) as PerspectiveCamera
   const scene = useThree((state) => state.scene)
   const canvas = useThree((state) => state.gl.domElement)

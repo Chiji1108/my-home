@@ -9,7 +9,11 @@ export type SceneState = {
   boxes: readonly Box[]
 }
 
-const SceneStateContext = createContext<SceneState>({ night: false, open: initiallyOpen, boxes: obstacles(initiallyOpen) })
+const SceneStateContext = createContext<SceneState>({
+  night: false,
+  open: initiallyOpen,
+  boxes: obstacles(initiallyOpen),
+})
 
 export const SceneStateProvider = SceneStateContext.Provider
 export const useSceneState = () => useContext(SceneStateContext)

@@ -8,8 +8,20 @@ const QUARTER = Math.PI / 2
 function Entry({ radius, position }: { radius: number; position: readonly [number, number, number] }) {
   return (
     <group position={[position[0], position[1], position[2]]}>
-      <Cyl radius={radius + 0.02} height={0.012} position={[0, 0, 0]} rotation={[QUARTER, 0, 0]} material={materials.linen} />
-      <Cyl radius={radius} height={0.014} position={[0, 0, 0]} rotation={[QUARTER, 0, 0]} material={materials.charcoal} />
+      <Cyl
+        radius={radius + 0.02}
+        height={0.012}
+        position={[0, 0, 0]}
+        rotation={[QUARTER, 0, 0]}
+        material={materials.linen}
+      />
+      <Cyl
+        radius={radius}
+        height={0.014}
+        position={[0, 0, 0]}
+        rotation={[QUARTER, 0, 0]}
+        material={materials.charcoal}
+      />
     </group>
   )
 }
@@ -20,7 +32,12 @@ export function CatLitter({ size: [w, d, h] }: PieceProps) {
   return (
     <group>
       <Soft size={[w, tray, d]} position={[0, tray / 2, 0]} material={materials.linen} radius={0.04} />
-      <Soft size={[w - 0.02, h - tray + 0.04, d - 0.02]} position={[0, (h + tray) / 2 - 0.02, 0]} material={materials.cotton} radius={0.08} />
+      <Soft
+        size={[w - 0.02, h - tray + 0.04, d - 0.02]}
+        position={[0, (h + tray) / 2 - 0.02, 0]}
+        material={materials.cotton}
+        radius={0.08}
+      />
       <Entry radius={0.1} position={[0, tray + 0.12, d / 2 - 0.012]} />
       <Soft size={[0.14, 0.02, 0.04]} position={[0, h + 0.005, 0]} material={materials.linen} radius={0.008} />
     </group>
@@ -35,8 +52,18 @@ export function CatFood({ size: [w, d, h] }: PieceProps) {
       <Soft size={[w, board, d]} position={[0, h - board / 2, 0]} material={materials.oak} radius={0.008} />
       {[-1, 1].map((side) => (
         <group key={side}>
-          <Block size={[0.03, h - board, d - 0.04]} position={[side * (w / 2 - 0.06), (h - board) / 2, 0]} material={materials.oak} />
-          <Cyl radius={0.05} topRadius={0.07} height={bowl} position={[side * 0.12, h + bowl / 2, 0]} material={materials.porcelain} />
+          <Block
+            size={[0.03, h - board, d - 0.04]}
+            position={[side * (w / 2 - 0.06), (h - board) / 2, 0]}
+            material={materials.oak}
+          />
+          <Cyl
+            radius={0.05}
+            topRadius={0.07}
+            height={bowl}
+            position={[side * 0.12, h + bowl / 2, 0]}
+            material={materials.porcelain}
+          />
           <Cyl
             radius={0.06}
             height={0.004}
@@ -85,16 +112,36 @@ export function CatTower({ size: [w, d, h] }: PieceProps) {
     <group>
       <Soft size={[w, base, d]} position={[0, base / 2, 0]} material={materials.cotton} radius={0.02} />
 
-      <Soft size={[hideout, hideout, hideout]} position={[-corner, base + hideout / 2, -corner]} material={materials.linen} radius={0.03} />
+      <Soft
+        size={[hideout, hideout, hideout]}
+        position={[-corner, base + hideout / 2, -corner]}
+        material={materials.linen}
+        radius={0.03}
+      />
       <Entry radius={0.09} position={[-corner, base + hideout / 2, -corner + hideout / 2 - 0.004]} />
 
-      <Cyl radius={post} height={low - felt - base} position={[corner, (low - felt + base) / 2, corner]} material={materials.wool} />
+      <Cyl
+        radius={post}
+        height={low - felt - base}
+        position={[corner, (low - felt + base) / 2, corner]}
+        material={materials.wool}
+      />
       {platform(corner - 0.04, corner - 0.04, low)}
 
-      <Cyl radius={post} height={mid - felt - base - hideout} position={[-corner, (mid - felt + base + hideout) / 2, -corner]} material={materials.oak} />
+      <Cyl
+        radius={post}
+        height={mid - felt - base - hideout}
+        position={[-corner, (mid - felt + base + hideout) / 2, -corner]}
+        material={materials.oak}
+      />
       {platform(-corner + 0.04, -corner + 0.04, mid)}
 
-      <Cyl radius={post} height={h - felt - base} position={[corner, (h - felt + base) / 2, -corner]} material={materials.oak} />
+      <Cyl
+        radius={post}
+        height={h - felt - base}
+        position={[corner, (h - felt + base) / 2, -corner]}
+        material={materials.oak}
+      />
       {platform(corner - 0.04, -corner + 0.04, h)}
 
       <SittingCat position={[corner - 0.04, h, -corner + 0.04]} />

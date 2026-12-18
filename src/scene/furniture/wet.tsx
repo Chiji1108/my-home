@@ -17,8 +17,18 @@ export function Toilet({ size: [w, d, h] }: PieceProps) {
   return (
     <group>
       <Soft size={[w, h, 0.18]} position={[0, h / 2, -d / 2 + 0.09]} material={materials.porcelain} radius={0.03} />
-      <Soft size={[w - 0.04, seat, d - 0.2]} position={[0, seat / 2, 0.08]} material={materials.porcelain} radius={0.08} />
-      <Soft size={[w - 0.03, 0.03, d - 0.2]} position={[0, seat + 0.015, 0.08]} material={materials.porcelain} radius={0.012} />
+      <Soft
+        size={[w - 0.04, seat, d - 0.2]}
+        position={[0, seat / 2, 0.08]}
+        material={materials.porcelain}
+        radius={0.08}
+      />
+      <Soft
+        size={[w - 0.03, 0.03, d - 0.2]}
+        position={[0, seat + 0.015, 0.08]}
+        material={materials.porcelain}
+        radius={0.012}
+      />
     </group>
   )
 }
@@ -33,7 +43,11 @@ export function Vanity({ size: [w, d, h] }: PieceProps) {
       <Cyl radius={0.012} height={0.16} position={[0, h + 0.08, -d / 2 + 0.1]} material={materials.stainless} />
       <Block size={[0.02, 0.02, 0.12]} position={[0, h + 0.15, -d / 2 + 0.15]} material={materials.stainless} />
       <Block size={[w, mirror, 0.13]} position={[0, 1.1 + mirror / 2, -d / 2 + 0.065]} material={materials.panel} />
-      <Block size={[w - 0.02, mirror - 0.02, 0.004]} position={[0, 1.1 + mirror / 2, -d / 2 + 0.132]} material={materials.mirror} />
+      <Block
+        size={[w - 0.02, mirror - 0.02, 0.004]}
+        position={[0, 1.1 + mirror / 2, -d / 2 + 0.132]}
+        material={materials.mirror}
+      />
     </group>
   )
 }
@@ -44,8 +58,19 @@ export function WashingMachine({ size: [w, d, h] }: PieceProps) {
   return (
     <group>
       <Block size={[w + 0.06, pan, d + 0.04]} position={[0, pan / 2, 0]} material={materials.stone} />
-      <Soft size={[w - 0.04, h - pan, d - 0.04]} position={[0, pan + (h - pan) / 2, 0]} material={materials.porcelain} radius={0.03} />
-      <Cyl radius={0.19} height={0.03} position={[0, pan + (h - pan) * 0.48, d / 2 - 0.02]} rotation={[Math.PI / 2, 0, 0]} material={materials.charcoal} />
+      <Soft
+        size={[w - 0.04, h - pan, d - 0.04]}
+        position={[0, pan + (h - pan) / 2, 0]}
+        material={materials.porcelain}
+        radius={0.03}
+      />
+      <Cyl
+        radius={0.19}
+        height={0.03}
+        position={[0, pan + (h - pan) * 0.48, d / 2 - 0.02]}
+        rotation={[Math.PI / 2, 0, 0]}
+        material={materials.charcoal}
+      />
     </group>
   )
 }

@@ -14,7 +14,16 @@ type Props = {
 }
 
 const Icon = ({ children }: { children: ReactNode }) => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+  <svg
+    viewBox="0 0 24 24"
+    width="18"
+    height="18"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
     {children}
   </svg>
 )
@@ -65,13 +74,7 @@ export function Overlay({ walking, onOverview, onWalk, night, onNight, open, onT
 
   return (
     <div className="overlay" data-night={night}>
-      <button
-        type="button"
-        className="pill night"
-        aria-label="夜"
-        aria-pressed={night}
-        onClick={() => onNight(!night)}
-      >
+      <button type="button" className="pill night" aria-label="夜" aria-pressed={night} onClick={() => onNight(!night)}>
         {night ? moon : sun}
       </button>
       {walking && !touching && (

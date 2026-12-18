@@ -150,7 +150,14 @@ function solidPieces(wall: Wall): Piece[] {
     // as the wall's centreline, so the wall below the sill is left out on
     // that side: its top would lie in the plane of the floor.
     const [left, right] = besideWall(wall, (x0 + x1) / 2)
-    pieces.push({ x0, x1, y0: WALL_BASE, y1: sill, z0: reaches(left, sill) ? 0 : -half, z1: reaches(right, sill) ? 0 : half })
+    pieces.push({
+      x0,
+      x1,
+      y0: WALL_BASE,
+      y1: sill,
+      z0: reaches(left, sill) ? 0 : -half,
+      z1: reaches(right, sill) ? 0 : half,
+    })
     pieces.push({ x0, x1, y0: sill + opening.height, y1: wall.height, z0: -half, z1: half })
   }
   return pieces.filter((piece) => piece.y1 - piece.y0 > 1e-6 && piece.z1 - piece.z0 > 1e-6)
@@ -377,7 +384,7 @@ export function Shell() {
         room.rects.map((rect, index) => <Floor key={`${room.id}:${index}`} room={room} rect={rect} />),
       )}
       {walls.map((wall) => (
-        <WallView key={`${wall.from}:${wall.to}`} wall={wall} />
+        <WallView key={`${wall.from.join()}:${wall.to.join()}`} wall={wall} />
       ))}
       {solids.map((solid) => {
         const [width, depth] = rectSize(solid.rect)
