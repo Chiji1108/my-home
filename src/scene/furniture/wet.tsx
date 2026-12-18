@@ -29,6 +29,7 @@ export function Toilet({ size: [w, d, h] }: PieceProps) {
         material={materials.porcelain}
         radius={0.012}
       />
+      <Cyl radius={0.055} height={0.1} position={[0.08, h + 0.05, -d / 2 + 0.09]} material={materials.cotton} />
     </group>
   )
 }
@@ -53,6 +54,42 @@ export function Vanity({ size: [w, d, h] }: PieceProps) {
 }
 
 // Front-loading drum on the waterproof pan.
+// Stands over the washing machine: towels on the lower shelf, a basket and detergent above.
+function LaundryRack({ width, depth }: { width: number; depth: number }) {
+  const height = 1.8
+  const shelves = [1.25, 1.62]
+  const shelfDepth = depth - 0.2
+  const back = -depth / 2 + shelfDepth / 2 + 0.02
+  return (
+    <group>
+      {[-1, 1].flatMap((sx) =>
+        [0, 1].map((rear) => (
+          <Block
+            key={`${sx}${rear}`}
+            size={[0.02, height, 0.02]}
+            position={[sx * (width / 2 - 0.01), height / 2, rear ? -depth / 2 + 0.03 : back + shelfDepth / 2 - 0.01]}
+            material={materials.steel}
+          />
+        )),
+      )}
+      {shelves.map((level) => (
+        <Block key={level} size={[width, 0.02, shelfDepth]} position={[0, level, back]} material={materials.oak} />
+      ))}
+      {[0, 1, 2].map((fold) => (
+        <Soft
+          key={fold}
+          size={[0.26, 0.05, 0.3]}
+          position={[-0.14, shelves[0]! + 0.035 + fold * 0.052, back]}
+          material={fold === 1 ? materials.linen : materials.cotton}
+          radius={0.02}
+        />
+      ))}
+      <Cyl radius={0.045} height={0.2} position={[0.17, shelves[0]! + 0.11, back]} material={materials.olive} />
+      <Soft size={[0.4, 0.14, 0.3]} position={[0, shelves[1]! + 0.08, back]} material={materials.wool} radius={0.03} />
+    </group>
+  )
+}
+
 export function WashingMachine({ size: [w, d, h] }: PieceProps) {
   const pan = 0.06
   return (
@@ -71,6 +108,7 @@ export function WashingMachine({ size: [w, d, h] }: PieceProps) {
         rotation={[Math.PI / 2, 0, 0]}
         material={materials.charcoal}
       />
+      <LaundryRack width={w} depth={d} />
     </group>
   )
 }

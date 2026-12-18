@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { type Group, type Material, MathUtils } from 'three'
 import { materials } from '../materials'
-import { Block, Cyl } from '../parts'
+import { Block, Cyl, Soft } from '../parts'
 import { useTravel } from '../useTravel'
 import { ClothesRack } from './bedroom'
 import type { KnownPieceProps, PieceProps } from './types'
@@ -189,18 +189,32 @@ export function Closet({ id, size: [w, d, h] }: KnownPieceProps) {
 }
 export const ShoeCabinet = ({ size }: PieceProps) => <Cabinet size={size} doors={materials.oak} />
 
+// The kitchen's: a microwave, a rice cooker and a kettle stand on it.
 export function Sideboard({ size }: PieceProps) {
   const [w, , h] = size
   return (
     <group>
       <Cabinet size={size} doors={materials.walnut} />
-      <Cyl radius={0.09} height={0.06} position={[-w / 4, h + 0.03, 0]} material={materials.porcelain} />
+
+      <Soft
+        size={[0.46, 0.27, 0.34]}
+        position={[-w / 4, h + 0.135, -0.02]}
+        material={materials.charcoal}
+        radius={0.015}
+      />
+      <Block size={[0.3, 0.19, 0.004]} position={[-w / 4 - 0.06, h + 0.135, 0.152]} material={materials.screen} />
+      <Block size={[0.012, 0.19, 0.012]} position={[-w / 4 + 0.12, h + 0.135, 0.156]} material={materials.steel} />
+
+      <Soft size={[0.24, 0.2, 0.28]} position={[w / 8, h + 0.1, 0]} material={materials.cotton} radius={0.07} />
+      <Block size={[0.08, 0.012, 0.05]} position={[w / 8, h + 0.2, 0.08]} material={materials.wool} />
+
+      <Cyl radius={0.075} height={0.02} position={[w / 2 - 0.16, h + 0.01, 0]} material={materials.steel} />
       <Cyl
-        radius={0.05}
-        height={0.22}
-        topRadius={0.03}
-        position={[w / 4, h + 0.11, 0]}
-        material={materials.terracotta}
+        radius={0.07}
+        topRadius={0.055}
+        height={0.2}
+        position={[w / 2 - 0.16, h + 0.12, 0]}
+        material={materials.stainless}
       />
     </group>
   )

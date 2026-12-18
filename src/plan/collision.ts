@@ -26,8 +26,15 @@ export type Box = {
   half: readonly [along: number, across: number]
 }
 
-// Pieces that lie flat on the floor or hang from the ceiling.
-const passable: ReadonlySet<FurnitureKind> = new Set(['rug', 'pendant', 'downlight'])
+// Pieces that lie flat on the floor, hang overhead or give way.
+const passable: ReadonlySet<FurnitureKind> = new Set([
+  'rug',
+  'pendant',
+  'downlight',
+  'slippers',
+  'airConditioner',
+  'curtain',
+])
 
 /**
  * The stretch of an opening that can be walked through once it stands
