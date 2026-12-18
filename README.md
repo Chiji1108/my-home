@@ -40,9 +40,9 @@ pnpm install
 pnpm dev
 ```
 
-- `pnpm build`：型を確かめて `dist/` に書き出す
-- `pnpm preview`：書き出したものを `wrangler dev` で本番と同じ配信の仕方で見る
-- `pnpm exec wrangler deploy`：公開する
+- `pnpm build`：型を確かめて `cf build` で書き出す
+- `pnpm preview`：書き出したものを本番と同じ配信の仕方で見る
+- `pnpm run deploy`：型を確かめて `cf deploy` で公開する
 
 ## ライセンス
 
