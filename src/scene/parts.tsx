@@ -1,5 +1,6 @@
 import { RoundedBox } from '@react-three/drei'
-import type { Material } from 'three'
+import { useMemo } from 'react'
+import { type Material, Vector2 } from 'three'
 import { light } from '../plan/palette'
 import { materials } from './materials'
 import { useSceneState } from './SceneState'
@@ -68,6 +69,56 @@ export function Cyl({
       material={material}
     >
       <cylinderGeometry args={[topRadius ?? radius, radius, height, 32]} />
+    </mesh>
+  )
+}
+
+/** An outline to turn about the vertical, as points of radius and height, from the middle of the underside round to the top. */
+export type Profile = readonly (readonly [radius: number, height: number])[]
+
+/**
+ * The outline of an open vessel with a wall of even thickness: across the
+ * foot, up the outside to the rim, and down the inside to its floor.
+ * `round` is how far the side is a bowl's, from 0, straight, to 1.
+ */
+export function vessel({
+  foot,
+  rim,
+  height,
+  wall = 0.004,
+  round = 0,
+}: {
+  foot: number
+  rim: number
+  height: number
+  wall?: number
+  round?: number
+}): Profile {
+  const steps = 8
+  const floor = Math.max(wall, 0.006)
+  const side = (t: number) => foot + (rim - foot) * ((1 - round) * t + round * Math.sin((t * Math.PI) / 2))
+  const up = Array.from({ length: steps + 1 }, (_, i) => i / steps)
+  return [
+    [0, 0],
+    ...up.map((t): [number, number] => [side(t), height * t]),
+    ...up
+      .toReversed()
+      .filter((t) => height * t > floor)
+      .map((t): [number, number] => [side(t) - wall, height * t]),
+    [side(floor / height) - wall, floor],
+    [0, floor],
+  ]
+}
+
+/** A cup without a handle, the same on whichever table it stands. */
+export const CUP = vessel({ foot: 0.03, rim: 0.04, height: 0.085, round: 0.3 })
+
+/** A profile turned about the vertical: a bowl, a cup, a pot. */
+export function Turned({ profile, position, material }: { profile: Profile; position: V3; material: Material }) {
+  const points = useMemo(() => profile.map(([radius, height]) => new Vector2(radius, height)), [profile])
+  return (
+    <mesh castShadow receiveShadow position={mutable(position)} material={material}>
+      <latheGeometry args={[points, 40]} />
     </mesh>
   )
 }
