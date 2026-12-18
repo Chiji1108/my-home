@@ -7,8 +7,6 @@ import { Block, CUP, Cyl, Soft, Turned, vessel, WashiShade } from '../parts'
 import { useSceneState } from '../SceneState'
 import type { PieceProps } from './types'
 
-const BOWL = vessel({ foot: 0.06, rim: 0.15, height: 0.075, wall: 0.006, round: 1 })
-
 export function CoffeeTable({ size: [w, d, h] }: PieceProps) {
   const slab = 0.045
   return (
@@ -40,6 +38,7 @@ export function CoffeeTable({ size: [w, d, h] }: PieceProps) {
   )
 }
 
+// Laid for two: a mat and a cup before each chair, which stand to either side (±x).
 export function DiningTable({ size: [w, , h] }: PieceProps) {
   const top = 0.035
   return (
@@ -47,7 +46,17 @@ export function DiningTable({ size: [w, , h] }: PieceProps) {
       <Cyl radius={w / 2} height={top} position={[0, h - top / 2, 0]} material={materials.oak} />
       <Cyl radius={0.055} height={h - top} position={[0, (h - top) / 2, 0]} material={materials.steel} />
       <Cyl radius={w * 0.28} height={0.02} position={[0, 0.01, 0]} material={materials.steel} />
-      <Turned profile={BOWL} position={[0, h, 0]} material={materials.porcelain} />
+      {[-1, 1].map((side) => (
+        <group key={side}>
+          <Soft
+            size={[0.28, 0.004, 0.4]}
+            position={[side * 0.3, h + 0.002, 0]}
+            material={materials.linen}
+            radius={0.0015}
+          />
+          <Turned profile={CUP} position={[side * 0.24, h + 0.004, side * -0.13]} material={materials.porcelain} />
+        </group>
+      ))}
     </group>
   )
 }
