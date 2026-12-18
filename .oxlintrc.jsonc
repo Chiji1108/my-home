@@ -3,10 +3,10 @@
   "plugins": ["typescript", "unicorn", "oxc", "react"],
   "categories": {
     "correctness": "error",
-    "perf": "error"
+    "perf": "error",
   },
   "options": {
-    "typeAware": true
+    "typeAware": true,
   },
   "rules": {
     // JSX is compiled with the automatic runtime.
@@ -14,6 +14,6 @@
     // Three's objects are moved every frame by writing to them.
     "react/immutability": "off",
     // The lists drawn are the plan's own data, which never changes order.
-    "react/no-array-index-key": "off"
-  }
+    "react/no-array-index-key": "off",
+  },
 }
