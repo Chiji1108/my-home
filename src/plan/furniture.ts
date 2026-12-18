@@ -82,7 +82,8 @@ const diningChair = (side: -1 | 1) =>
 
 // Just clear of the inner face of the balcony wall.
 const CURTAIN_LINE = 10.79
-// Hung with its back to a wall and its top a little under the ceiling.
+// Hung with its back to a wall and its top a little under the ceiling, by
+// the window its pipe goes out beside.
 const airConditioner = (room: RoomId, position: Vec2, facing: number) =>
   item('airConditioner', room, position, facing, [0.8, 0.22, 2.28])
 
@@ -92,7 +93,7 @@ export const furniture: Furniture[] = [
   item('bedsideTable', 'bedroom', [0.31, 0.95], EAST, [0.36, 0.4, 0.45]),
   item('bedsideTable', 'bedroom', [0.31, 2.97], EAST, [0.36, 0.4, 0.45]),
   item('clothesRack', 'wicNorth', [0.87, 4.3], NORTH, [1.5, 0.38, 1.8]),
-  airConditioner('bedroom', [0.2, 1.95], EAST),
+  airConditioner('bedroom', [0.2, 1.25], EAST),
 
   // 洋室(3): hobby room for games, films and the piano
   item('hobbyDesk', 'hobby', [5.0, 0.41], SOUTH, [1.2, 0.6, 0.72]),
@@ -151,5 +152,5 @@ export const furniture: Furniture[] = [
   item('trashBin', 'workroom', [0.25, 8.4], EAST, [0.24, 0.24, 0.3]),
   item('robotVacuum', 'workroom', [2.42, 10.64], NORTH, [0.34, 0.4, 0.09]),
   item('curtain', 'workroom', [1.4, CURTAIN_LINE], NORTH, [2.0, 0.1, 2.2]),
-  airConditioner('workroom', [0.2, 8.0], EAST),
+  airConditioner('workroom', [0.2, 10.25], EAST),
 ]
