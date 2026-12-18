@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react"],
+  "categories": {
+    "correctness": "error",
+    "perf": "error"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    // JSX is compiled with the automatic runtime.
+    "react/react-in-jsx-scope": "off",
+    // Three's objects are moved every frame by writing to them.
+    "react/immutability": "off",
+    // The lists drawn are the plan's own data, which never changes order.
+    "react/no-array-index-key": "off"
+  }
+}

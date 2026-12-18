@@ -12,7 +12,12 @@ export const isSeeThrough = (object: Object3D) =>
 const isShown = (object: Object3D | null): boolean => !object || (object.visible && isShown(object.parent))
 
 /** What lies under a pointer, nearest first, leaving out what is not being drawn. */
-export function under(event: { clientX: number; clientY: number }, canvas: HTMLCanvasElement, camera: Camera, scene: Object3D): Intersection[] {
+export function under(
+  event: { clientX: number; clientY: number },
+  canvas: HTMLCanvasElement,
+  camera: Camera,
+  scene: Object3D,
+): Intersection[] {
   const rect = canvas.getBoundingClientRect()
   pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, 1 - ((event.clientY - rect.top) / rect.height) * 2)
   raycaster.setFromCamera(pointer, camera)

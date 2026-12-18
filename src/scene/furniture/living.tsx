@@ -13,10 +13,26 @@ export function CoffeeTable({ size: [w, d, h] }: PieceProps) {
     <group>
       <Soft size={[w, slab, d]} position={[0, h - slab / 2, 0]} material={materials.oak} radius={0.012} />
       {[-1, 1].map((side) => (
-        <Block key={side} size={[0.05, h - slab, d - 0.12]} position={[side * (w / 2 - 0.14), (h - slab) / 2, 0]} material={materials.oak} />
+        <Block
+          key={side}
+          size={[0.05, h - slab, d - 0.12]}
+          position={[side * (w / 2 - 0.14), (h - slab) / 2, 0]}
+          material={materials.oak}
+        />
       ))}
-      <Block size={[0.26, 0.025, 0.19]} position={[-0.2, h + 0.0125, 0.02]} rotation={[0, 0.15, 0]} material={materials.linen} />
-      <Cyl radius={0.06} height={0.1} topRadius={0.045} position={[0.25, h + 0.05, -0.03]} material={materials.terracotta} />
+      <Block
+        size={[0.26, 0.025, 0.19]}
+        position={[-0.2, h + 0.0125, 0.02]}
+        rotation={[0, 0.15, 0]}
+        material={materials.linen}
+      />
+      <Cyl
+        radius={0.06}
+        height={0.1}
+        topRadius={0.045}
+        position={[0.25, h + 0.05, -0.03]}
+        material={materials.terracotta}
+      />
     </group>
   )
 }
@@ -43,7 +59,12 @@ export function Pendant({ size }: PieceProps) {
     <group>
       <Cyl radius={0.004} height={cord} position={[0, shadeTop + cord / 2, 0]} material={materials.steel} />
       <Cyl radius={0.05} height={0.02} position={[0, CEILING - 0.01, 0]} material={materials.steel} />
-      <WashiShade size={[size[0], size[2], size[1]]} position={[0, PENDANT_CLEARANCE + size[2] / 2, 0]} power={7} castShadow />
+      <WashiShade
+        size={[size[0], size[2], size[1]]}
+        position={[0, PENDANT_CLEARANCE + size[2] / 2, 0]}
+        power={7}
+        castShadow
+      />
     </group>
   )
 }
@@ -92,9 +113,20 @@ export function Plant({ size: [w, , h] }: PieceProps) {
   const leaves = 16
   return (
     <group>
-      <Cyl radius={w * 0.3} topRadius={w * 0.4} height={pot} position={[0, pot / 2, 0]} material={materials.terracotta} />
+      <Cyl
+        radius={w * 0.3}
+        topRadius={w * 0.4}
+        height={pot}
+        position={[0, pot / 2, 0]}
+        material={materials.terracotta}
+      />
       <Cyl radius={w * 0.37} height={0.02} position={[0, pot - 0.02, 0]} material={materials.walnut} />
-      <Cyl radius={0.018} height={h - pot - 0.2} position={[0, pot + (h - pot - 0.2) / 2, 0]} material={materials.walnut} />
+      <Cyl
+        radius={0.018}
+        height={h - pot - 0.2}
+        position={[0, pot + (h - pot - 0.2) / 2, 0]}
+        material={materials.walnut}
+      />
       {Array.from({ length: leaves }, (_, i) => {
         const along = i / (leaves - 1)
         const turn = i * 2.4

@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && cf build",
+    "check": "tsc --noEmit && oxlint && oxfmt --check",
+    "format": "oxfmt",
+    "build": "pnpm check && cf build",
     "preview": "vite build && vite preview",
-    "deploy": "tsc --noEmit && cf deploy",
-    "typecheck": "tsc --noEmit"
+    "deploy": "pnpm check && cf deploy"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -26,6 +27,9 @@
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.0",
     "cf": "^1.1.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "typescript": "^7.0.2",
     "vite": "^8.3.7"
   }

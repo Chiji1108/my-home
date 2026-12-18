@@ -57,8 +57,7 @@ export function works(id: OperableId, position: Vec2, radius: number, open: Open
  */
 export function facing(position: Vec2, heading: Vec2, boxes: readonly Box[]): Operable | null {
   // A shut fitting is itself among the obstacles, in the same plane as its own box.
-  const sight =
-    Math.min(REACH, ...boxes.map((box) => meets(position, heading, box)?.distance ?? Infinity)) + 1e-6
+  const sight = Math.min(REACH, ...boxes.map((box) => meets(position, heading, box)?.distance ?? Infinity)) + 1e-6
   let nearest = sight
   let found: Operable | null = null
   for (const candidate of operables) {
