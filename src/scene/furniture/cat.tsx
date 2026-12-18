@@ -76,10 +76,11 @@ export function CatFood({ size: [w, d, h] }: PieceProps) {
   )
 }
 
-function SittingCat({ position }: { position: readonly [number, number, number] }) {
+// Sits looking to the front (+z).
+export function Cat() {
   const fur = materials.charcoal
   return (
-    <group position={[position[0], position[1], position[2]]}>
+    <group>
       <mesh castShadow position={[0, 0.1, 0]} scale={[0.08, 0.11, 0.1]} material={fur}>
         <sphereGeometry args={[1, 20, 14]} />
       </mesh>
@@ -92,59 +93,6 @@ function SittingCat({ position }: { position: readonly [number, number, number] 
         </mesh>
       ))}
       <Cyl radius={0.014} height={0.2} position={[0.07, 0.016, -0.03]} rotation={[QUARTER, 0, 0.5]} material={fur} />
-    </group>
-  )
-}
-
-// Cat tree: a hideout and three felt platforms that step up around the base.
-export function CatTower({ size: [w, d, h] }: PieceProps) {
-  const base = 0.05
-  const felt = 0.035
-  const post = 0.045
-  const hideout = 0.32
-  const corner = w / 2 - 0.13
-  const platform = (x: number, z: number, top: number) => (
-    <Soft size={[0.34, felt, 0.34]} position={[x, top - felt / 2, z]} material={materials.cotton} radius={0.015} />
-  )
-  const low = 0.75
-  const mid = 1.1
-  return (
-    <group>
-      <Soft size={[w, base, d]} position={[0, base / 2, 0]} material={materials.cotton} radius={0.02} />
-
-      <Soft
-        size={[hideout, hideout, hideout]}
-        position={[-corner, base + hideout / 2, -corner]}
-        material={materials.linen}
-        radius={0.03}
-      />
-      <Entry radius={0.09} position={[-corner, base + hideout / 2, -corner + hideout / 2 - 0.004]} />
-
-      <Cyl
-        radius={post}
-        height={low - felt - base}
-        position={[corner, (low - felt + base) / 2, corner]}
-        material={materials.wool}
-      />
-      {platform(corner - 0.04, corner - 0.04, low)}
-
-      <Cyl
-        radius={post}
-        height={mid - felt - base - hideout}
-        position={[-corner, (mid - felt + base + hideout) / 2, -corner]}
-        material={materials.oak}
-      />
-      {platform(-corner + 0.04, -corner + 0.04, mid)}
-
-      <Cyl
-        radius={post}
-        height={h - felt - base}
-        position={[corner, (h - felt + base) / 2, -corner]}
-        material={materials.oak}
-      />
-      {platform(corner - 0.04, -corner + 0.04, h)}
-
-      <SittingCat position={[corner - 0.04, h, -corner + 0.04]} />
     </group>
   )
 }

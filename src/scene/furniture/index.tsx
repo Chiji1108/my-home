@@ -3,8 +3,9 @@ import { MathUtils } from 'three'
 import { type FurnitureKind, furniture, furnitureId, hasDoors } from '../../plan/furniture'
 import { rooms } from '../../plan/plan'
 import { Bed, BedsideTable, ClothesRack, Rug } from './bedroom'
-import { CatFood, CatLitter, CatTower } from './cat'
+import { Cat, CatFood, CatLitter } from './cat'
 import { HobbyDesk, WorkDesk } from './desks'
+import { AirConditioner, Curtain, RobotVacuum, Slippers, TrashBin } from './household'
 import { Fridge, KitchenCounter } from './kitchen'
 import { CoffeeTable, DiningTable, Downlight, FloorLamp, Pendant, Plant } from './living'
 import { Piano, PianoBench } from './piano'
@@ -44,7 +45,12 @@ const pieces: Record<FurnitureKind, ComponentType<KnownPieceProps>> = {
   downlight: Downlight,
   catLitter: CatLitter,
   catFood: CatFood,
-  catTower: CatTower,
+  cat: Cat,
+  trashBin: TrashBin,
+  airConditioner: AirConditioner,
+  curtain: Curtain,
+  slippers: Slippers,
+  robotVacuum: RobotVacuum,
 }
 
 const floorLevel = Object.fromEntries(rooms.map((room) => [room.id, room.level]))

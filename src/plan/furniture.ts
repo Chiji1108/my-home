@@ -30,7 +30,12 @@ export type FurnitureKind =
   | 'downlight'
   | 'catLitter'
   | 'catFood'
-  | 'catTower'
+  | 'cat'
+  | 'trashBin'
+  | 'airConditioner'
+  | 'curtain'
+  | 'slippers'
+  | 'robotVacuum'
 
 export type Furniture = {
   kind: FurnitureKind
@@ -75,12 +80,19 @@ const CHAIR_REACH = 0.55
 const diningChair = (side: -1 | 1) =>
   item('diningChair', 'ld', [dining[0] + side * CHAIR_REACH, dining[1]], side < 0 ? EAST : WEST, [0.44, 0.46, 0.78])
 
+// Just clear of the inner face of the balcony wall.
+const CURTAIN_LINE = 10.79
+// Hung with its back to a wall and its top a little under the ceiling.
+const airConditioner = (room: RoomId, position: Vec2, facing: number) =>
+  item('airConditioner', room, position, facing, [0.8, 0.22, 2.28])
+
 export const furniture: Furniture[] = [
   // 洋室(1): bedroom
   item('bed', 'bedroom', [1.12, 1.95], EAST, [1.6, 2.04, 0.85]),
   item('bedsideTable', 'bedroom', [0.31, 0.95], EAST, [0.36, 0.4, 0.45]),
   item('bedsideTable', 'bedroom', [0.31, 2.97], EAST, [0.36, 0.4, 0.45]),
   item('clothesRack', 'wicNorth', [0.87, 4.3], NORTH, [1.5, 0.38, 1.8]),
+  airConditioner('bedroom', [0.2, 1.95], EAST),
 
   // 洋室(3): hobby room for games, films and the piano
   item('hobbyDesk', 'hobby', [5.0, 0.41], SOUTH, [1.2, 0.6, 0.72]),
@@ -89,10 +101,13 @@ export const furniture: Furniture[] = [
   item('pianoBench', 'hobby', [5.2, 2.5], WEST, [0.55, 0.32, 0.48]),
   item('closet', 'hobby', [4.29, 3.12], NORTH, [0.92, 0.95, 2.4]),
   item('downlight', 'hobby', [4.9, 1.8], SOUTH, [0.1, 0.1, 2.3]),
+  item('trashBin', 'hobby', [5.75, 0.33], SOUTH, [0.24, 0.24, 0.3]),
+  airConditioner('hobby', [5.8, 1.2], WEST),
 
   // Entrance and corridor
   item('shoeCabinet', 'entrance', [3.99, 0.6], WEST, [1.0, 0.4, 2.2]),
   item('downlight', 'entrance', [3.22, 0.6], SOUTH, [0.1, 0.1, 2.3]),
+  item('slippers', 'corridor', [3.0, 1.2], NORTH, [0.24, 0.26, 0.07]),
   item('downlight', 'corridor', [3.22, 2.6], SOUTH, [0.1, 0.1, 2.3]),
 
   // Wet rooms
@@ -100,6 +115,7 @@ export const furniture: Furniture[] = [
   item('bathtub', 'bath', [0.87, 5.0], SOUTH, [1.5, 0.78, 0.55]),
   item('vanity', 'washroom', [2.185, 5.21], SOUTH, [0.85, 0.5, 0.85]),
   item('washingMachine', 'washroom', [2.18, 6.9], NORTH, [0.64, 0.64, 0.95]),
+  item('trashBin', 'washroom', [1.87, 5.6], EAST, [0.2, 0.2, 0.28]),
   item('clothesRack', 'wicSouth', [0.87, 6.76], SOUTH, [1.5, 0.36, 1.8]),
   item('downlight', 'washroom', [2.18, 6.1], SOUTH, [0.1, 0.1, 2.3]),
 
@@ -107,6 +123,8 @@ export const furniture: Furniture[] = [
   item('fridge', 'kitchen', [4.22, 4.1], SOUTH, [0.7, 0.7, 1.8]),
   item('sideboard', 'kitchen', [5.3, 3.94], SOUTH, [1.2, 0.45, 0.9]),
   item('kitchenCounter', 'kitchen', [4.825, 5.495], NORTH, [2.15, 0.69, 0.85]),
+  item('trashBin', 'kitchen', [5.73, 4.42], WEST, [0.28, 0.34, 0.55]),
+  item('trashBin', 'kitchen', [5.73, 4.72], WEST, [0.28, 0.34, 0.55]),
   item('downlight', 'kitchen', [4.8, 4.7], SOUTH, [0.1, 0.1, 2.3]),
   item('downlight', 'passage', [3.22, 5.3], SOUTH, [0.1, 0.1, 2.3]),
 
@@ -120,12 +138,18 @@ export const furniture: Furniture[] = [
   item('coffeeTable', 'ld', [4.3, 9.1], EAST, [1.0, 0.5, 0.32]),
   item('catFood', 'ld', [5.76, 7.85], WEST, [0.5, 0.3, 0.1]),
   item('floorLamp', 'ld', [5.6, 10.45], SOUTH, [0.34, 0.34, 1.5]),
+  item('cat', 'ld', [5.05, 10.5], SOUTH, [0.2, 0.26, 0.32]),
+  item('curtain', 'ld', [4.3, CURTAIN_LINE], NORTH, [2.6, 0.1, 2.2]),
+  airConditioner('ld', [5.8, 9.9], WEST),
 
   // 洋室(2): hobby and work room
   item('workDesk', 'workroom', [0.48, 9.4], EAST, [1.6, 0.75, 0.72]),
   item('workChair', 'workroom', [1.2, 9.4], WEST, [0.6, 0.6, 0.92]),
   item('displayShelf', 'workroom', [0.45, 7.51], SOUTH, [0.6, 0.3, 1.6]),
-  item('plant', 'workroom', [0.4, 10.58], SOUTH, [0.4, 0.4, 1.2]),
+  item('plant', 'workroom', [0.4, 10.48], SOUTH, [0.4, 0.4, 1.2]),
   item('catLitter', 'workroom', [2.3, 7.68], SOUTH, [0.5, 0.6, 0.45]),
-  item('catTower', 'workroom', [2.2, 10.45], NORTH, [0.6, 0.6, 1.5]),
+  item('trashBin', 'workroom', [0.25, 8.4], EAST, [0.24, 0.24, 0.3]),
+  item('robotVacuum', 'workroom', [2.42, 10.64], NORTH, [0.34, 0.4, 0.09]),
+  item('curtain', 'workroom', [1.4, CURTAIN_LINE], NORTH, [2.0, 0.1, 2.2]),
+  airConditioner('workroom', [0.2, 8.0], EAST),
 ]

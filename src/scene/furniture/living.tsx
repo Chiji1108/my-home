@@ -33,6 +33,19 @@ export function CoffeeTable({ size: [w, d, h] }: PieceProps) {
         position={[0.25, h + 0.05, -0.03]}
         material={materials.terracotta}
       />
+      <Soft size={[0.22, 0.07, 0.12]} position={[0.03, h + 0.035, -0.15]} material={materials.cotton} radius={0.012} />
+      <Soft
+        size={[0.07, 0.04, 0.02]}
+        position={[0.03, h + 0.085, -0.15]}
+        material={materials.porcelain}
+        radius={0.008}
+      />
+      <Block
+        size={[0.04, 0.015, 0.16]}
+        position={[0.08, h + 0.0075, 0.15]}
+        rotation={[0, 0.3, 0]}
+        material={materials.charcoal}
+      />
     </group>
   )
 }
