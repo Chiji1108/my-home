@@ -40,12 +40,6 @@ export function CoffeeTable({ size: [w, d, h] }: PieceProps) {
         material={materials.porcelain}
         radius={0.008}
       />
-      <Block
-        size={[0.04, 0.015, 0.16]}
-        position={[0.08, h + 0.0075, 0.15]}
-        rotation={[0, 0.3, 0]}
-        material={materials.charcoal}
-      />
     </group>
   )
 }
