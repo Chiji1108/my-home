@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { type Group, type Material, MathUtils } from 'three'
 import { materials } from '../materials'
-import { Block, Cyl, Soft } from '../parts'
+import { Block, Cyl, type Profile, Soft, Turned } from '../parts'
 import { useTravel } from '../useTravel'
 import { ClothesRack } from './bedroom'
 import type { KnownPieceProps, PieceProps } from './types'
@@ -189,6 +189,20 @@ export function Closet({ id, size: [w, d, h] }: KnownPieceProps) {
 }
 export const ShoeCabinet = ({ size }: PieceProps) => <Cabinet size={size} doors={materials.oak} />
 
+// A kettle's body, with its lid and the knob on it.
+const KETTLE: Profile = [
+  [0, 0],
+  [0.07, 0],
+  [0.078, 0.03],
+  [0.074, 0.1],
+  [0.052, 0.17],
+  [0.046, 0.18],
+  [0.02, 0.19],
+  [0.012, 0.195],
+  [0.012, 0.212],
+  [0, 0.215],
+]
+
 // The kitchen's: a microwave, a rice cooker and a kettle stand on it.
 export function Sideboard({ size }: PieceProps) {
   const [w, , h] = size
@@ -209,13 +223,21 @@ export function Sideboard({ size }: PieceProps) {
       <Block size={[0.08, 0.012, 0.05]} position={[w / 8, h + 0.2, 0.08]} material={materials.wool} />
 
       <Cyl radius={0.075} height={0.02} position={[w / 2 - 0.16, h + 0.01, 0]} material={materials.steel} />
-      <Cyl
-        radius={0.07}
-        topRadius={0.055}
-        height={0.2}
-        position={[w / 2 - 0.16, h + 0.12, 0]}
-        material={materials.stainless}
-      />
+      <group position={[w / 2 - 0.16, h + 0.02, 0]}>
+        <Turned profile={KETTLE} position={[0, 0, 0]} material={materials.stainless} />
+        <Cyl
+          radius={0.013}
+          topRadius={0.009}
+          height={0.06}
+          position={[-0.075, 0.14, 0]}
+          rotation={[0, 0, 0.9]}
+          material={materials.stainless}
+        />
+        <Block size={[0.014, 0.11, 0.02]} position={[0.105, 0.11, 0]} material={materials.steel} />
+        {[0.06, 0.16].map((y) => (
+          <Block key={y} size={[0.04, 0.012, 0.02]} position={[0.085, y, 0]} material={materials.steel} />
+        ))}
+      </group>
     </group>
   )
 }

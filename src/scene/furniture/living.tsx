@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Object3D } from 'three'
 import { light } from '../../plan/palette'
 import { CEILING } from '../../plan/plan'
 import { materials } from '../materials'
-import { Block, Cyl, Soft, WashiShade } from '../parts'
+import { Block, CUP, Cyl, Soft, Turned, vessel, WashiShade } from '../parts'
 import { useSceneState } from '../SceneState'
 import type { PieceProps } from './types'
+
+const BOWL = vessel({ foot: 0.06, rim: 0.15, height: 0.075, wall: 0.006, round: 1 })
 
 export function CoffeeTable({ size: [w, d, h] }: PieceProps) {
   const slab = 0.045
@@ -26,13 +28,7 @@ export function CoffeeTable({ size: [w, d, h] }: PieceProps) {
         rotation={[0, 0.15, 0]}
         material={materials.linen}
       />
-      <Cyl
-        radius={0.06}
-        height={0.1}
-        topRadius={0.045}
-        position={[0.25, h + 0.05, -0.03]}
-        material={materials.terracotta}
-      />
+      <Turned profile={CUP} position={[0.25, h, -0.03]} material={materials.terracotta} />
       <Soft size={[0.22, 0.07, 0.12]} position={[0.03, h + 0.035, -0.15]} material={materials.cotton} radius={0.012} />
       <Soft
         size={[0.07, 0.04, 0.02]}
@@ -51,7 +47,7 @@ export function DiningTable({ size: [w, , h] }: PieceProps) {
       <Cyl radius={w / 2} height={top} position={[0, h - top / 2, 0]} material={materials.oak} />
       <Cyl radius={0.055} height={h - top} position={[0, (h - top) / 2, 0]} material={materials.steel} />
       <Cyl radius={w * 0.28} height={0.02} position={[0, 0.01, 0]} material={materials.steel} />
-      <Cyl radius={0.11} height={0.07} topRadius={0.15} position={[0, h + 0.035, 0]} material={materials.porcelain} />
+      <Turned profile={BOWL} position={[0, h, 0]} material={materials.porcelain} />
     </group>
   )
 }
@@ -118,16 +114,11 @@ export function Downlight({ size }: PieceProps) {
 export function Plant({ size: [w, , h] }: PieceProps) {
   const pot = Math.min(0.42, h * 0.25)
   const leaves = 16
+  const profile = useMemo(() => vessel({ foot: w * 0.3, rim: w * 0.4, height: pot, wall: 0.012, round: 0.2 }), [w, pot])
   return (
     <group>
-      <Cyl
-        radius={w * 0.3}
-        topRadius={w * 0.4}
-        height={pot}
-        position={[0, pot / 2, 0]}
-        material={materials.terracotta}
-      />
-      <Cyl radius={w * 0.37} height={0.02} position={[0, pot - 0.02, 0]} material={materials.walnut} />
+      <Turned profile={profile} position={[0, 0, 0]} material={materials.terracotta} />
+      <Cyl radius={w * 0.36} height={0.02} position={[0, pot - 0.035, 0]} material={materials.walnut} />
       <Cyl
         radius={0.018}
         height={h - pot - 0.2}

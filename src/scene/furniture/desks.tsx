@@ -1,5 +1,5 @@
 import { materials } from '../materials'
-import { Block, Cyl, Soft, WashiShade } from '../parts'
+import { Block, CUP, Cyl, Soft, Turned, WashiShade } from '../parts'
 import type { PieceProps } from './types'
 
 const TOP = 0.03
@@ -78,7 +78,7 @@ export function WorkDesk({ size }: PieceProps) {
         material={materials.porcelain}
         radius={0.002}
       />
-      <Cyl radius={0.04} height={0.09} position={[-w / 2 + 0.2, h + 0.045, 0.05]} material={materials.terracotta} />
+      <Turned profile={CUP} position={[-w / 2 + 0.2, h, 0.05]} material={materials.terracotta} />
       <Block
         size={[0.22, 0.03, 0.3]}
         position={[-w / 2 + 0.25, h + 0.015, -0.2]}

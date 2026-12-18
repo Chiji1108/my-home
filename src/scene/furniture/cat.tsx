@@ -1,5 +1,5 @@
 import { materials } from '../materials'
-import { Block, Cyl, Soft } from '../parts'
+import { Block, Cyl, Soft, Turned, vessel } from '../parts'
 import type { PieceProps } from './types'
 
 const QUARTER = Math.PI / 2
@@ -44,9 +44,11 @@ export function CatLitter({ size: [w, d, h] }: PieceProps) {
   )
 }
 
+const BOWL = vessel({ foot: 0.045, rim: 0.07, height: 0.045, round: 0.6 })
+
+// Kibble in one bowl and water in the other.
 export function CatFood({ size: [w, d, h] }: PieceProps) {
   const board = 0.02
-  const bowl = 0.045
   return (
     <group>
       <Soft size={[w, board, d]} position={[0, h - board / 2, 0]} material={materials.oak} radius={0.008} />
@@ -57,17 +59,11 @@ export function CatFood({ size: [w, d, h] }: PieceProps) {
             position={[side * (w / 2 - 0.06), (h - board) / 2, 0]}
             material={materials.oak}
           />
+          <Turned profile={BOWL} position={[side * 0.12, h, 0]} material={materials.porcelain} />
           <Cyl
-            radius={0.05}
-            topRadius={0.07}
-            height={bowl}
-            position={[side * 0.12, h + bowl / 2, 0]}
-            material={materials.porcelain}
-          />
-          <Cyl
-            radius={0.06}
+            radius={0.058}
             height={0.004}
-            position={[side * 0.12, h + bowl, 0]}
+            position={[side * 0.12, h + 0.03, 0]}
             material={side < 0 ? materials.walnut : materials.water}
           />
         </group>
